@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Color Buttons Mini App</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: #0f172a;
+      font-family: Arial, sans-serif;
+      color: white;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 18px;
+    }
+
+    .message {
+      background: #1e293b;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+      line-height: 1.5;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    .message .line {
+      margin-bottom: 10px;
+      font-size: 16px;
+    }
+
+    .message .line:last-child {
+      margin-bottom: 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 15px 10px;
+      font-size: 17px;
+      font-weight: bold;
+      color: white;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.22);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+      opacity: 0.92;
+    }
+
+    .blue1 { background: #2d9cdb; }
+    .blue2 { background: #3a86ff; }
+    .blue3 { background: #4ea8de; }
+    .blue4 { background: #277da1; }
+    .green { background: #27ae60; }
+
+    .full {
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .small {
+      font-size: 14px;
+      opacity: 0.9;
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .icon {
+      margin-right: 6px;
+    }
+
+    .status {
+      margin-top: 14px;
+      background: #1e293b;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 15px;
+      display: none;
+    }
+
+    .status.show {
+      display: block;
+    }
+
+    a.hidden-link {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="message">
+      <div class="line">Salam men @VPN_FastTM kanalynyň body 🤖</div>
+      <div class="line">Men size 7/24 işleýän vpn kodlaryny berýärin 🔒</div>
+      <div class="line">Sizin etmeli işiňiz diňe sponsorlarymyza agza bolmak 🎉</div>
+    </div>
+
+    <div class="grid">
+      <button class="btn blue1" onclick="openChannel('VPN FAST', 'https://t.me/')">
+        📣 VPN FAST
+      </button>
+
+      <button class="btn blue2" onclick="openChannel('Adlist', 'https://t.me/')">
+        📣 Adlist
+      </button>
+
+      <button class="btn blue3" onclick="openChannel('Shadowsocks', 'https://t.me/')">
+        📣 Shadowsocks
+      </button>
+
+      <button class="btn blue4" onclick="openChannel('KAKO COMMUNITY', 'https://t.me/')">
+        📣 KAKO COMMUNITY
+      </button>
+    </div>
+
+    <button class="btn green full" onclick="confirmJoined()">
+      ✅ Aga boldym
+    </button>
+
+    <div class="status" id="statusBox"></div>
+
+    <div class="small">
+      Это Mini App внутри Telegram с разноцветными кнопками
+    </div>
+  </div>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.expand();
+
+    function showStatus(text) {
+      const box = document.getElementById("statusBox");
+      box.classList.add("show");
+      box.innerText = text;
+    }
+
+    function openChannel(name, url) {
+      showStatus("Открываю: " + name);
+
+      if (tg && tg.openTelegramLink) {
+        tg.openTelegramLink(url);
+      } else {
+        window.open(url, "_blank");
+      }
+    }
+
+    function confirmJoined() {
+      showStatus("Подтверждение отправлено боту");
+
+      if (tg && tg.sendData) {
+        tg.sendData("Aga boldym");
+      } else {
+        alert("Aga boldym");
+      }
+    }
+  </script>
+</body>
+</html>
